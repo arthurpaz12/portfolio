@@ -3,40 +3,57 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Portfólio</title>
+        <meta name="description" content="Portfólio de Arthur Paz, desenvolvedor web e Growth Engineer. Projetos em PHP, Python, WordPress e o ecossistema Web (JavaScript, HTML e CSS).">
+        <title>Arthur Paz | Desenvolvedor Web</title>
+        <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="./styles/style.css" >
-       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
     </head>
 
     <body>
         <header class="cabecalho">
-            <nav class="cabecalho__menu">
-                <a class="cabecalho__menu__link" href="index.html">Home</a>
+            <a class="cabecalho__logo" href="index.html"><img src="./assets/logo.svg" alt="Arthur Paz — Developer"></a>
+            <button class="cabecalho__toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuPrincipal">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+            <nav class="cabecalho__menu" id="menuPrincipal">
+                <a class="cabecalho__menu__link" href="index.html" aria-current="page">Home</a>
                 <a class="cabecalho__menu__link" href="about.html">Sobre mim</a>
                 <a class="cabecalho__menu__link" href="projects.html">Projetos</a>
                 <a class="cabecalho__menu__link" href="certificates.html">Certificados</a>
             </nav>
-            <div class="search">
-                <label for="searchInput">
-                    <span class="material-symbols-outlined"> search </span>
-                </label>
-                <input type="text" id="searchInput" placeholder="Buscar">
-            </div>
         </header>
         
-        <main class="apresentacao">
+        <main class="apresentacao apresentacao--fundo">
             <section class="apresentacao__conteudo">
-                <h1 class="apresentacao__conteudo__titulo">Arthur Paz | Developer <strong class="titulo-destaque"> Construindo aplicações web funcionais e escaláveis.</strong></h1>
-                <p class="apresentacao__conteudo__texto">Meu foco é o desenvolvimento de software limpo e bem estruturado. Com conhecimentos práticos em Java, PHP, Python e o ecossistema Web (JS/HTML/CSS), estou sempre em busca de novos desafios para aplicar meu conhecimento técnico e evoluir profissionalmente.</p>
+                <h1 class="apresentacao__conteudo__titulo">Arthur Paz <span class="titulo-cargo">| Desenvolvedor Web &amp; Growth Engineer</span> <strong class="titulo-destaque">Construindo aplicações web funcionais e escaláveis.</strong></h1>
+                <p class="apresentacao__conteudo__texto">Meu foco é o desenvolvimento web, criando aplicações limpas e bem estruturadas. Trabalho com PHP, Python, WordPress e o ecossistema Web (JS/HTML/CSS), além de Java, sempre em busca de novos desafios para aplicar meu conhecimento técnico e evoluir profissionalmente.</p>
 
-                <div class="apresentacao__links"> 
+                <div class="apresentacao__links">
                     <h2 class="apresentacao__links__subtitulo">Acesse minhas redes:</h2>
-                    <a class="apresentacao__links__navegacao" href="https://www.linkedin.com/in/arthur-boose-paz-0590092b4/"> <img src="./assets/linkedin.png">LinkedIn</a>
-                    <a class="apresentacao__links__navegacao" href="https://github.com/arthurpaz12"> <img src="./assets/github.png" alt="">GitHub</a>
-                </div> 
+                    <a class="apresentacao__links__navegacao" href="https://www.linkedin.com/in/arthur-boose-paz-0590092b4/" target="_blank" rel="noopener noreferrer"> <img src="./assets/linkedin.png" alt="LinkedIn">LinkedIn</a>
+                    <a class="apresentacao__links__navegacao" href="https://github.com/arthurpaz12" target="_blank" rel="noopener noreferrer"> <img src="./assets/github.png" alt="GitHub">GitHub</a>
+                </div>
             </section>
-            <img class="apresentacao__imagem" src="./assets/programacao.jpg" alt="Computador com codigos'">
         </main>
+
+        <section class="contato" id="contato">
+            <h2 class="contato__titulo">Vamos conversar?</h2>
+            <p class="contato__texto">Estou aberto a novas oportunidades e projetos. Fique à vontade para entrar em contato pelos canais abaixo.</p>
+            <div class="contato__links">
+                <a class="contato__botao" href="https://wa.me/5551996964490?text=Ol%C3%A1%20Arthur%2C%20vim%20pelo%20seu%20portf%C3%B3lio!" target="_blank" rel="noopener noreferrer">
+                    <img src="./assets/whatsapp.svg" alt=""> WhatsApp
+                </a>
+                <a class="contato__botao" href="https://www.linkedin.com/in/arthur-boose-paz-0590092b4/" target="_blank" rel="noopener noreferrer">
+                    <img src="./assets/linkedin.png" alt=""> LinkedIn
+                </a>
+                <a class="contato__botao" href="mailto:arthurpazdev@gmail.com">
+                    <span class="material-symbols-outlined">mail</span> E-mail
+                </a>
+            </div>
+        </section>
 
         <footer class="rodape">
             <p>Desenvolvido por Arthur Paz</p>

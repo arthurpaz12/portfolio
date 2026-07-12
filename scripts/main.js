@@ -1,46 +1,42 @@
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
 
-    const cardsDeTeste = document.querySelectorAll('.certificado__link');
-    console.log('--- INÍCIO DO TESTE DE CARREGAMENTO ---');
-    console.log('Cards encontrados assim que a página carregou:', cardsDeTeste);
-    console.log('--- FIM DO TESTE ---');
+    // --- Menu responsivo (hambúrguer) ---
+    const menuToggle = document.getElementById('menuToggle');
+    const menuPrincipal = document.getElementById('menuPrincipal');
 
+    if (menuToggle && menuPrincipal) {
+        menuToggle.addEventListener('click', function () {
+            const aberto = menuPrincipal.classList.toggle('ativo');
+            menuToggle.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+        });
+    }
+
+    // --- Busca (certificados / projetos) ---
     const searchInput = document.getElementById('searchInput');
 
     if (!searchInput) {
         return;
-    };
+    }
 
-    searchInput.addEventListener('input', function() {
+    // Cards pesquisáveis na página atual (certificados ou projetos).
+    const cards = document.querySelectorAll('.certificado__link, .projeto__card');
 
-        const termoBusca = searchInput.value.toLowerCase();
-        const cards = document.querySelectorAll('.certificado__link');
-        
-        cards.forEach(function(card) {
+    // Sem cards para filtrar nesta página: nada a fazer.
+    if (cards.length === 0) {
+        return;
+    }
 
-            const titulo = card.querySelector('h3').textContent.toLocaleLowerCase();
-            const instituicao = card.querySelector('p').textContent.toLocaleLowerCase();
-            const corresponde = titulo.includes(termoBusca) || instituicao.includes(termoBusca);
+    searchInput.addEventListener('input', function () {
 
-            if (corresponde) {
-                card.style.display = 'block';
-            } else {
-                card.style.display = 'none';
-            }
+        const termoBusca = searchInput.value.trim().toLowerCase();
+
+        cards.forEach(function (card) {
+            // textContent cobre título, instituição, techs e descrição
+            // sem depender de um elemento específico existir no card.
+            const conteudo = card.textContent.toLowerCase();
+            const corresponde = conteudo.includes(termoBusca);
+
+            card.style.display = corresponde ? '' : 'none';
         });
-
-        // const resultadosVisiveis = document.querySelectorAll('.certificado__link[style*="block"]').length;
-        // let mensagemNenhumResultado = document.getElementById('nenhum-resultado');
-
-        // if (resultadosVisiveis === 0 && !mensagemNenhumResultado) {
-        //     mensagemNenhumResultado = document.createElement('p');
-        //     mensagemNenhumResultado.id = 'nenhum-resultado';
-        //     mensagemNenhumResultado.textContent = 'Nenhum certificado encontrado com este termo.';
-        //     mensagemNenhumResultado.style.color = 'var(--cor-terciaria)';
-        //     mensagemNenhumResultado.style.fontSize = '1.2rem';
-        //     certificadosContainer.appendChild(mensagemNenhumResultado);
-        // } else if (resultadosVisiveis > 0 && mensagemNenhumResultado) {
-        //     mensagemNenhumResultado.remove();
-        // }
     });
 });
