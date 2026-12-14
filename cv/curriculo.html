@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Arthur Boose Paz, Desenvolvedor Full-Stack</title>
+<!-- Fonte do currículo. Para gerar o PDF:
+     chrome --headless=new --no-pdf-header-footer --print-to-pdf=assets/curriculo-arthur-paz.pdf cv/curriculo.html -->
+<style>
+  @page{size:A4;margin:11mm 13mm}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Inter,Arial,sans-serif;color:#1d1f27;font-size:9.4pt;line-height:1.36}
+  h1{margin:0;font-size:20pt;letter-spacing:-.01em}
+  .role{margin:2px 0 6px;font-size:12pt;color:#8a6a2a;font-weight:600}
+  .contact{font-size:9pt;color:#4a4f5e}
+  .contact a{color:#4a4f5e;text-decoration:none}
+  h2{margin:10px 0 5px;font-size:10.5pt;letter-spacing:.08em;text-transform:uppercase;color:#8a6a2a;border-bottom:1px solid #e3d6bb;padding-bottom:3px}
+  p{margin:0 0 6px}
+  .job{margin:0 0 7px}
+  .job-head{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+  .job-head span:last-child{font-weight:400;color:#5b6070;white-space:nowrap}
+  .org{color:#5b6070;font-size:9.5pt;margin:0 0 3px}
+  ul{margin:3px 0 0;padding-left:15px}
+  li{margin:0 0 2px}
+  .stack div{margin:0 0 2px}
+  .stack b{display:inline-block;min-width:108px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+</style>
+</head>
+<body>
+  <h1>Arthur Boose Paz</h1>
+  <p class="role">Desenvolvedor Full-Stack | Software Engineer</p>
+  <p class="contact">
+    Porto Alegre, RS · remoto ou híbrido ·
+    <a href="mailto:arthurpazdev@gmail.com">arthurpazdev@gmail.com</a> · (51) 99696-4490<br>
+    <a href="https://www.linkedin.com/in/arthur-boose-paz-0590092b4">linkedin.com/in/arthur-boose-paz-0590092b4</a> ·
+    <a href="https://github.com/arthurpaz12">github.com/arthurpaz12</a> ·
+    <a href="https://arthurdeveloper.vercel.app">arthurdeveloper.vercel.app</a>
+  </p>
+
+  <h2>Resumo</h2>
+  <p>Desenvolvedor full-stack. Construo sistemas web, APIs e automações que rodam em produção, do banco de dados ao deploy. Na Crossover, empresa do grupo Tihee, criei do zero e mantenho sozinho todo o software interno, que atende uma rede de sites de finanças no Brasil, na Argentina e no México.</p>
+
+  <h2>Experiência</h2>
+  <div class="job">
+    <div class="job-head"><span>Desenvolvedor Full-Stack &amp; Automação (Software Engineer)</span><span>jan. 2026 até hoje</span></div>
+    <p class="org">Crossover Digital, grupo Tihee · Porto Alegre, remoto</p>
+    <ul>
+      <li>Criei do zero uma plataforma interna em React, TypeScript e Supabase (PostgreSQL), com backend serverless na Vercel. Ela substituiu seis ferramentas separadas por uma dashboard única, com login e permissões por usuário: cerca de 28 mil linhas, 249 commits e 15 migrations.</li>
+      <li>Desenvolvi o motor de automação de campanhas de e-mail, integrado às REST APIs de dois provedores de e-mail. As regras de negócio têm unit tests (Vitest) e o cron job roda a cada minuto, com A/B test de assunto e rotação por oferta.</li>
+      <li>Automatizei o monitoramento de entrega: a cada 5 minutos um cron job verifica as campanhas e, quando encontra envios retidos, pausa o projeto e avisa a equipe no Discord via webhook. Antes, o problema só era visto horas depois.</li>
+      <li>Implementei o ajuste automático do price floor dos anúncios em cada site, com rollout primeiro em modo só-log e depois site a site. Migrei o storage do Redis para o PostgreSQL para acabar com o rate limit.</li>
+      <li>Desenvolvi em Python (Flask) uma API que gera artigos com LLMs e publica nos sites WordPress via REST API e WPGraphQL, controlada por uma planilha do Google.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job-head"><span>Desenvolvedor Full-Stack</span><span>jul. 2026 até hoje</span></div>
+    <p class="org">Boose Software Engineering · autônomo (PJ)</p>
+    <ul>
+      <li>Sistemas web e automações sob demanda para pequenas empresas, do levantamento de requisitos ao deploy e à manutenção mensal.</li>
+      <li>Tema WordPress customizado com recuperação de domínio; dashboard de gestão (agenda, caixa e atendimentos) para um negócio próprio de banho e tosa.</li>
+      <li>Prospector Maps: web app em Node.js com a Google Places API que encontra empresas sem site, faz o lead scoring e organiza o follow-up.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job-head"><span>Analista de SEO</span><span>jun. 2025 a jan. 2026</span></div>
+    <p class="org">Tihee · Porto Alegre, remoto</p>
+  </div>
+
+  <h2>Formação</h2>
+  <div class="job-head"><span>Tecnólogo em Análise e Desenvolvimento de Sistemas, Estácio</span><span>2023 a abr. 2027</span></div>
+
+  <h2>Competências</h2>
+  <div class="stack">
+    <div><b>Backend</b> Python (Flask), Node.js, PHP, REST APIs, GraphQL, webhooks</div>
+    <div><b>Frontend</b> TypeScript, JavaScript, React, HTML5, CSS3, Tailwind CSS</div>
+    <div><b>Banco de dados</b> SQL, PostgreSQL (Supabase), MySQL</div>
+    <div><b>Infra e deploy</b> Vercel (serverless e cron jobs), Cloudflare, Docker, Git e GitHub</div>
+    <div><b>Automação e IA</b> n8n, Google Apps Script, APIs de LLMs (Claude, Groq)</div>
+    <div><b>Qualidade e CMS</b> Vitest, pull requests, WordPress (REST API e WPGraphQL)</div>
+  </div>
+
+  <div class="two">
+    <div>
+      <h2>Idiomas</h2>
+      <p>Português nativo · Inglês básico a intermediário (leitura técnica)</p>
+    </div>
+    <div>
+      <h2>Projeto pessoal</h2>
+      <p>Monitor de mercado em Python: validação out-of-sample, backtest e alertas no Telegram.</p>
+    </div>
+  </div>
+</body>
+</html>

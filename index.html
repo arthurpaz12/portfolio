@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f1ea">
+  <meta name="theme-color" content="#07070b">
   <meta name="description" content="Arthur Paz, desenvolvedor full-stack em Porto Alegre. Sistemas web, APIs e automações em produção com Python, Node.js, TypeScript e React.">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="canonical" href="https://arthurdeveloper.vercel.app/">
@@ -19,7 +19,7 @@
   <title>Arthur Paz, Desenvolvedor Full-Stack</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Hanken+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
@@ -33,6 +33,7 @@
     </a>
     <nav class="nav" aria-label="Navegação principal">
       <a href="#work" data-i18n="navWork">Projetos</a>
+      <a href="#experience" data-i18n="navExperience">Experiência</a>
       <a href="#about" data-i18n="navAbout">Sobre</a>
       <a href="#contact" data-i18n="navContact">Contato</a>
     </nav>
@@ -56,7 +57,7 @@
           <p class="hero-blurb hero-anim" style="--d:.28s" data-i18n="heroBody">Construo sistemas web, APIs e automações que rodam em produção, do banco de dados ao deploy.</p>
           <div class="hero-actions hero-anim" style="--d:.38s">
             <a class="btn btn-solid" href="#work" data-i18n="viewWork">Ver os projetos</a>
-            <a class="btn btn-ghost" href="#contact" data-i18n="startConversation">Entrar em contato</a>
+            <a class="btn btn-ghost" href="assets/curriculo-arthur-paz.pdf" download data-i18n="downloadCv">Baixar currículo</a>
           </div>
         </div>
       </div>
@@ -75,6 +76,15 @@
         <p class="section-sub reveal" data-reveal data-i18n="workIntro">Quatro projetos que transformam processos lentos e dispersos em ferramentas que as pessoas conseguem usar.</p>
       </div>
       <div class="cases" id="projects"></div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="experience" id="experience" aria-labelledby="experience-title">
+      <div class="section-head">
+        <p class="eyebrow reveal" data-reveal data-i18n="expEyebrow">Experiência</p>
+        <h2 class="display reveal" data-reveal id="experience-title" data-i18n="expTitle">Onde eu trabalho.</h2>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
     </section>
 
     <!-- TOOLKIT -->
@@ -114,7 +124,11 @@
       <p class="eyebrow reveal" data-reveal data-i18n="contactEyebrow">Vamos conversar</p>
       <h2 class="display contact-title reveal" data-reveal id="contact-title" data-i18n="contactTitle">Tem um processo que deveria funcionar sozinho?</h2>
       <p class="section-sub reveal" data-reveal data-i18n="contactBody">Me conta o que está tomando o seu tempo. A gente descobre onde a automação ajuda.</p>
-      <a class="btn btn-solid btn-lg reveal" data-reveal href="mailto:arthurpazdev@gmail.com" data-i18n="emailMe">Enviar e-mail</a>
+      <div class="contact-actions reveal" data-reveal>
+        <a class="btn btn-solid btn-lg" href="mailto:arthurpazdev@gmail.com" data-i18n="emailMe">Enviar e-mail</a>
+        <a class="btn btn-ghost btn-lg" href="assets/curriculo-arthur-paz.pdf" download data-i18n="downloadCv">Baixar currículo</a>
+      </div>
+      <p class="contact-mail reveal" data-reveal>arthurpazdev@gmail.com</p>
       <div class="social reveal" data-reveal>
         <a class="social-btn" href="https://www.linkedin.com/in/arthur-boose-paz-0590092b4/" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
