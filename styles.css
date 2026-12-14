@@ -264,7 +264,7 @@ h1,h2,h3,h4{margin:0;font-weight:400}
   .locale button{padding:6px 3px}
   .locale{margin-left:auto;border-left:0;padding-left:0}
   .hero{padding-top:118px;align-items:flex-end;padding-bottom:56px}
-  .photo-slot.hero-photo{background-size:230% auto;background-position:53% 28px;background-repeat:no-repeat}
+  .photo-slot.hero-photo{background-size:230% auto;background-position:56% 28px;background-repeat:no-repeat}
   .hero-scrim{background:linear-gradient(180deg,rgba(7,7,11,.35) 0%,rgba(7,7,11,.1) 30%,rgba(7,7,11,.75) 58%,rgba(7,7,11,.96) 100%)}
   .hero-text{max-width:none}
   .hero-foot{flex-direction:column;align-items:flex-start;gap:22px}
