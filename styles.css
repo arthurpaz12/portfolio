@@ -163,6 +163,18 @@ h1,h2,h3,h4{margin:0;font-weight:400}
 .case-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
 .case-tags span{font-size:11px;letter-spacing:.02em;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:4px 11px}
 
+.case-link{display:inline-flex;margin-top:20px;font-size:14px;font-weight:600;color:var(--accent-soft);border-bottom:1px solid transparent;transition:border-color .2s}
+.case-link:hover{border-color:var(--accent-soft)}
+/* diagrama do fluxo (projetos sem imagem) */
+.case-media.diagram{aspect-ratio:auto;display:flex;flex-direction:column;justify-content:center;padding:56px 28px 24px;
+  background:radial-gradient(120% 120% at 80% 10%,rgba(107,92,255,.28),transparent 55%),linear-gradient(210deg,#141624,#0a0a12)}
+.case-media.diagram ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:step}
+.case-media.diagram li{counter-increment:step;display:flex;align-items:center;gap:12px;padding:11px 16px;border:1px solid var(--line);
+  border-radius:12px;background:rgba(255,255,255,.03);font-size:14px;color:#d4d7e2}
+.case-media.diagram li:before{content:counter(step);display:grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%;
+  background:rgba(107,92,255,.22);color:var(--accent-soft);font-size:12px;font-weight:600}
+.case-media.diagram p{margin:14px 0 0;font-size:12px;letter-spacing:.06em;color:var(--faint);text-align:center}
+
 /* --------------------------- toolkit ---------------------------- */
 .toolkit{background:var(--surface);border-block:1px solid var(--line-soft);padding:clamp(80px,13vh,140px) var(--pad)}
 .toolkit-inner{max-width:var(--maxw);margin:0 auto}
@@ -229,11 +241,12 @@ h1,h2,h3,h4{margin:0;font-weight:400}
   .about-photo{max-width:340px}
 }
 @media(max-width:680px){
-  .nav{display:none}
+  .nav{gap:14px;font-size:13px}
+  .wordmark span{display:none}
   .locale{margin-left:auto;border-left:0;padding-left:0}
-  .hero{padding-top:118px}
-  .hero-scrim{background:linear-gradient(180deg,rgba(7,7,11,.78) 0%,rgba(7,7,11,.42) 26%,rgba(7,7,11,.58) 60%,rgba(7,7,11,.9) 100%)}
-  .photo-slot.hero-photo{background-position:center}
+  .hero{padding-top:118px;align-items:flex-end;padding-bottom:56px}
+  .photo-slot.hero-photo{background-size:230% auto;background-position:53% 28px;background-repeat:no-repeat}
+  .hero-scrim{background:linear-gradient(180deg,rgba(7,7,11,.35) 0%,rgba(7,7,11,.1) 30%,rgba(7,7,11,.75) 58%,rgba(7,7,11,.96) 100%)}
   .hero-text{max-width:none}
   .hero-foot{flex-direction:column;align-items:flex-start;gap:22px}
   .hero-services{text-align:left}
