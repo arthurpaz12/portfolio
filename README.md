@@ -2,7 +2,7 @@
 
 Site pessoal de **Arthur Paz**, desenvolvedor full-stack em Porto Alegre (remoto ou híbrido).
 
-Visual premium/digital (preto profundo + acento índigo), hero com imagem da marca e sombra lateral, revelação dos blocos ao rolar e textos em **português e espanhol**.
+Visual premium (preto profundo + dourado do logo), hero com imagem da marca e sombra lateral, revelação dos blocos ao rolar e textos em **português e espanhol**.
 
 ---
 
@@ -12,7 +12,8 @@ Visual premium/digital (preto profundo + acento índigo), hero com imagem da mar
 - **Bilíngue** PT-BR / ES: a escolha persiste e o espanhol vira `?lang=es` na URL.
 - **Revelação por scroll:** cada seção sobe e aparece ao entrar na tela (`IntersectionObserver`), respeitando `prefers-reduced-motion`.
 - **Projetos:** 4 cases (problema, solução, como funciona e resultado) com link para o GitHub nos projetos pessoais (o link só aparece se o repositório estiver público). Os projetos da empresa não têm link e mostram o diagrama do fluxo.
-- **Contato** com botões de LinkedIn, GitHub e WhatsApp.
+- **Experiência** em linha do tempo e **currículo em PDF** para baixar (fonte em `cv/curriculo.html`).
+- **Contato** com e-mail, currículo e botões de LinkedIn, GitHub e WhatsApp.
 - **Responsivo** e sem build: HTML, CSS e JS puros.
 - **Open Graph** para a prévia do link no LinkedIn e no WhatsApp.
 
