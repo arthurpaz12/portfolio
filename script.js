@@ -3,12 +3,20 @@
  *  Conteúdo em 3 idiomas + revelação por scroll + entrada + imagens
  * ------------------------------------------------------------------ */
 
-const LINKS = {
-  platform:  'https://github.com/arthurpaz12/case-study-crossover-ops-platform',
-  wordpress: 'https://github.com/arthurpaz12/case-study-publicacao-wordpress',
-  prospector:'https://github.com/arthurpaz12/prospector-maps',
-  market:    'https://github.com/arthurpaz12/crypto-trade-analyzer',
+// Repositórios pessoais. O link só aparece se o repositório estiver público
+// (a checagem é feita na API do GitHub). Projetos da empresa não têm link.
+const REPOS = {
+  prospector:'arthurpaz12/prospector-maps',
+  market:    'arthurpaz12/crypto-trade-analyzer',
 };
+const publicRepos = {};
+async function checkRepos(){
+  await Promise.all(Object.entries(REPOS).map(async ([key, repo]) => {
+    try { publicRepos[key] = (await fetch(`https://api.github.com/repos/${repo}`)).ok; }
+    catch { publicRepos[key] = false; }
+  }));
+  renderProjects(copy[locale]); observeReveals();
+}
 
 const copy = {
   'pt-BR': {
@@ -17,7 +25,7 @@ const copy = {
     heroBody:'Construo sistemas web, APIs e automações que rodam em produção, do banco de dados ao deploy. Hoje mantenho sozinho todo o software interno da Crossover.',
     viewWork:'Ver os projetos', startConversation:'Entrar em contato', scrollHint:'role para ver',
     workEyebrow:'Projetos', workTitle:'Sistemas em produção, não só demos.',
-    workIntro:'Dois sistemas que uso todo dia na empresa e dois projetos próprios. O código da empresa é privado; os links levam aos case studies.',
+    workIntro:'Dois sistemas que uso todo dia na empresa e dois projetos próprios. O código da empresa é privado.',
     problem:'O problema', solution:'A solução', how:'Como funciona', result:'Resultado', flow:'Fluxo', link:'Ver no GitHub', privateNote:'Código da empresa (privado)',
     toolkitEyebrow:'Stack', toolkitTitle:'O que uso no dia a dia.',
     toolkitBody:'Tecnologias que estão em produção nos sistemas acima.',
@@ -54,7 +62,7 @@ const copy = {
     heroBody:'Construyo sistemas web, APIs y automatizaciones que funcionan en producción, desde la base de datos hasta el deploy. Hoy mantengo solo todo el software interno de Crossover.',
     viewWork:'Ver proyectos', startConversation:'Contacto', scrollHint:'desliza',
     workEyebrow:'Proyectos', workTitle:'Sistemas en producción, no solo demos.',
-    workIntro:'Dos sistemas que uso todos los días en la empresa y dos proyectos propios. El código de la empresa es privado; los enlaces llevan a los case studies.',
+    workIntro:'Dos sistemas que uso todos los días en la empresa y dos proyectos propios. El código de la empresa es privado.',
     problem:'El problema', solution:'La solución', how:'Cómo funciona', result:'Resultado', flow:'Flujo', link:'Ver en GitHub', privateNote:'Código de la empresa (privado)',
     toolkitEyebrow:'Stack', toolkitTitle:'Lo que uso en el día a día.',
     toolkitBody:'Tecnologías que están en producción en los sistemas de arriba.',
@@ -104,7 +112,7 @@ function renderProjects(t){
     const media = img
       ? `<div class="case-media"><span class="case-no">0${i+1}</span><img class="shot cover" src="${img.src}" alt="${img.alt}" loading="lazy"></div>`
       : `<div class="case-media diagram" role="img" aria-label="${p.title}: ${p.flow.join(', ')}"><span class="case-no">0${i+1}</span><ol>${p.flow.map(s => `<li>${s}</li>`).join('')}</ol><p>${t.privateNote}</p></div>`;
-    const link = LINKS[p.key] ? `<a class="case-link" href="${LINKS[p.key]}" target="_blank" rel="noopener noreferrer">${t.link} ↗</a>` : '';
+    const link = publicRepos[p.key] ? `<a class="case-link" href="https://github.com/${REPOS[p.key]}" target="_blank" rel="noopener noreferrer">${t.link} ↗</a>` : '';
     return `
     <article class="case reveal" data-reveal>
       ${media}
@@ -205,5 +213,6 @@ $$('[data-locale]').forEach(b => b.addEventListener('click', () => setLocale(b.d
 addEventListener('scroll', onScroll, { passive: true });
 
 setLocale(locale, false);
+checkRepos();
 playEntrance();
 onScroll();

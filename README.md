@@ -11,7 +11,7 @@ Visual premium/digital (preto profundo + acento índigo), hero com imagem da mar
 - **Hero** com imagem de marca em tela cheia, sombra apenas no lado do texto (estilo editorial), título, descrição e CTAs.
 - **Bilíngue** PT-BR / ES: a escolha persiste e o espanhol vira `?lang=es` na URL.
 - **Revelação por scroll:** cada seção sobe e aparece ao entrar na tela (`IntersectionObserver`), respeitando `prefers-reduced-motion`.
-- **Projetos:** 4 cases (problema, solução, como funciona e resultado) com link para o GitHub. Projetos sem imagem mostram o diagrama do fluxo.
+- **Projetos:** 4 cases (problema, solução, como funciona e resultado) com link para o GitHub nos projetos pessoais (o link só aparece se o repositório estiver público). Os projetos da empresa não têm link e mostram o diagrama do fluxo.
 - **Contato** com botões de LinkedIn, GitHub e WhatsApp.
 - **Responsivo** e sem build: HTML, CSS e JS puros.
 - **Open Graph** para a prévia do link no LinkedIn e no WhatsApp.
