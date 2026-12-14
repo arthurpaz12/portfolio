@@ -1,19 +1,20 @@
-# Portfólio — Arthur Paz
+# Portfólio de Arthur Paz
 
-Site pessoal de **Arthur Paz** — desenvolvedor web & automação com IA (Porto Alegre, Brasil · remoto).
+Site pessoal de **Arthur Paz**, desenvolvedor full-stack em Porto Alegre (remoto ou híbrido).
 
-Visual premium/digital (preto profundo + acento índigo), hero com imagem da marca e sombra lateral, revelação dos blocos ao rolar e conteúdo completo em **inglês, português e espanhol**.
+Visual premium/digital (preto profundo + acento índigo), hero com imagem da marca e sombra lateral, revelação dos blocos ao rolar e textos em **português e espanhol**.
 
 ---
 
 ## ✨ Destaques
 
 - **Hero** com imagem de marca em tela cheia, sombra apenas no lado do texto (estilo editorial), título, descrição e CTAs.
-- **Trilíngue** EN / PT-BR / ES — todo o conteúdo traduzido; a escolha persiste e vira `?lang=pt-BR` na URL para compartilhar.
-- **Revelação por scroll** — cada seção sobe e aparece ao entrar na tela (`IntersectionObserver`), respeitando `prefers-reduced-motion`.
-- **Projetos** — 4 cases reais em layout editorial (problema → abordagem → como funciona → o que possibilita) com imagens próprias.
+- **Bilíngue** PT-BR / ES: a escolha persiste e o espanhol vira `?lang=es` na URL.
+- **Revelação por scroll:** cada seção sobe e aparece ao entrar na tela (`IntersectionObserver`), respeitando `prefers-reduced-motion`.
+- **Projetos:** 4 cases (problema, solução, como funciona e resultado) com link para o GitHub nos projetos pessoais (o link só aparece se o repositório estiver público). Os projetos da empresa não têm link e mostram o diagrama do fluxo.
 - **Contato** com botões de LinkedIn, GitHub e WhatsApp.
-- **Responsivo** e sem dependências de build — HTML, CSS e JS puros.
+- **Responsivo** e sem build: HTML, CSS e JS puros.
+- **Open Graph** para a prévia do link no LinkedIn e no WhatsApp.
 
 ## 🛠️ Stack
 
@@ -27,7 +28,7 @@ Visual premium/digital (preto profundo + acento índigo), hero com imagem da mar
 .
 ├── index.html      # marcação e seções
 ├── styles.css      # design premium/digital + animações
-├── script.js       # conteúdo nos 3 idiomas, i18n, revelação por scroll, imagens
+├── script.js       # textos em PT e ES, projetos, revelação por scroll, imagens
 ├── assets/         # imagens do hero, projetos, foto e logo
 └── README.md
 ```
@@ -43,7 +44,7 @@ Ou qualquer servidor estático (`npx serve`, Live Server do VS Code etc.).
 
 ## 🌐 Idiomas
 
-Padrão pelo idioma do navegador, com troca manual no cabeçalho (EN / PT / ES). Forçar por URL: `?lang=pt-BR` ou `?lang=es`.
+Abre em português (espanhol se o navegador estiver em espanhol), com troca manual no cabeçalho (PT / ES). Forçar por URL: `?lang=es`.
 
 ## 📬 Contato
 

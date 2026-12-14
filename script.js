@@ -3,112 +3,93 @@
  *  Conteúdo em 3 idiomas + revelação por scroll + entrada + imagens
  * ------------------------------------------------------------------ */
 
-const copy = {
-  en: {
-    navWork:'Work', navAbout:'About', navContact:'Contact',
-    role:'Web Developer & AI Automation Engineer',
-    heroBody:'I build custom websites and systems, and turn manual processes into automations that run on their own, wiring language models into the tools a business already uses.',
-    viewWork:'See the work', startConversation:'Let’s talk', scrollHint:'scroll',
-    services:['Web development','Content automation','AI APIs & integrations','Data pipelines'],
-    workEyebrow:'Selected work', workTitle:'Systems built to do useful work.',
-    workIntro:'Four projects that turn slow, scattered processes into tools people can actually use.',
-    problem:'The problem', solution:'The approach', how:'How it works', result:'What it enables', flow:'Process',
-    toolkitEyebrow:'Toolkit', toolkitTitle:'The right tool for the job.',
-    toolkitBody:'A practical mix of front-end, backend, models and integrations, chosen around the problem, not the trend.',
-    aboutEyebrow:'About me', aboutTitle:'From the website to the system behind it.',
-    aboutP1:'I’m Arthur, a web developer who also builds AI automation. I work across the whole thing: the website and the custom system, plus the behind-the-scenes that makes a process run on its own, always aimed at a business result.',
-    aboutP2:'My base is web development and growth, SEO, retention and the full user journey. These days I pair that with LLMs in production: from the front-end and integrations to the backend that holds it together.',
-    photoSlot:'photo · drop it at assets/arthur.jpg',
-    profileFocus:'Focus', profileFocusValue:'Web + LLM workflows',
-    profileBase:'Based in', profileBaseValue:'Porto Alegre, Brazil · remote',
-    profileAvailability:'Availability', available:'Open to projects',
-    contactEyebrow:'Let’s talk', contactTitle:'Have a process that should run itself?',
-    contactBody:'A website, a system or an automation, tell me what’s eating your time and we’ll find where it helps.',
-    emailMe:'Email me', footerNote:'Independent developer · Porto Alegre, Brazil · Remote projects', backToTop:'Back to top ↑',
-    title:'Arthur Paz, Web Developer & AI Automation',
-    tools:[
-      ['Web & front-end','TypeScript · React · JavaScript · HTML / CSS · Vercel · Git'],
-      ['Backend','Node.js · Python · Flask · PHP · REST APIs · Java'],
-      ['AI & language models','Claude API · OpenAI GPT · Groq · Prompt engineering · Stable Diffusion · LoRA'],
-      ['Automation','n8n · Pipeline design · Web scraping · API integration · Scheduling'],
-    ],
-    projects:[
-      {title:'Auto Content Pipeline',type:'End-to-end AI video automation · Node.js',problem:'Producing and publishing a video can mean research, scripting, voice, editing, thumbnails and distribution, each handled separately.',solution:'A pipeline takes a topic through production stages and prepares video content for publishing across platforms.',how:'Thirteen connected stages cover research and scripting, text-to-speech, media assembly, thumbnail creation, publishing and analytics.',result:'A repeatable path from topic to finished video, with publishing and performance tracking in the same workflow.',flow:['Research','Script','Voice','Assemble','Publish'],tags:['Node.js','Claude','GPT','TTS','YouTube API','TikTok API','Sharp']},
-      {title:'Content Research & Generation API',type:'Serverless AI automation · Python',problem:'Research and drafting can consume hours, leaving useful material scattered across notes and documents.',solution:'A serverless API collects source material, processes it with AI and writes organized results to Google Sheets.',how:'A Flask endpoint scrapes and cleans content, uses Groq and Claude, then syncs structured output to a spreadsheet.',result:'On-demand research and drafts delivered into a workspace the team already uses.',flow:['Collect','Clean','Process','Structure','Sync'],tags:['Python','Flask','BeautifulSoup','Groq','Claude','Google Sheets','Vercel']},
-      {title:'Consistent AI Character Generation',type:'Generative image pipeline · ComfyUI + LoRA',problem:'A character can drift between generated images, making a consistent visual identity hard to maintain.',solution:'A custom image workflow uses a trained LoRA model to keep a character recognizable across scenes and poses.',how:'A curated dataset and custom LoRA training on Stable Diffusion XL feed a reusable ComfyUI workflow, including an AMD / ZLUDA setup.',result:'A documented, reusable workflow for generating a consistent character in different scenes.',flow:['Dataset','Train LoRA','Compose','Generate','Review'],tags:['ComfyUI','Stable Diffusion XL','LoRA','Python','AMD / ZLUDA']},
-      {title:'Real-Time Market Monitoring & Alerts',type:'Data pipeline & dashboard · Python',problem:'Watching market data manually makes it difficult to track signals consistently across time.',solution:'A system collects exchange data, calculates technical indicators, presents a dashboard and sends Telegram alerts.',how:'A Python service uses ccxt and pandas, with Streamlit and Plotly for visualization and a Telegram bot for alerts.',result:'Ongoing market monitoring with a dashboard and alerts that surface notable changes.',flow:['Exchange data','Indicators','Dashboard','Signal','Telegram'],tags:['Python','ccxt','pandas','Streamlit','Plotly','Telegram Bot API']},
-    ],
-  },
+// Repositórios pessoais. O link só aparece se o repositório estiver público
+// (a checagem é feita na API do GitHub). Projetos da empresa não têm link.
+const REPOS = {
+  prospector:'arthurpaz12/prospector-maps',
+  market:    'arthurpaz12/crypto-trade-analyzer',
+};
+const publicRepos = {};
+async function checkRepos(){
+  await Promise.all(Object.entries(REPOS).map(async ([key, repo]) => {
+    try { publicRepos[key] = (await fetch(`https://api.github.com/repos/${repo}`)).ok; }
+    catch { publicRepos[key] = false; }
+  }));
+  renderProjects(copy[locale]); observeReveals();
+}
 
+const copy = {
   'pt-BR': {
     navWork:'Projetos', navAbout:'Sobre', navContact:'Contato',
-    role:'Desenvolvedor web & automação com IA',
-    heroBody:'Desenvolvo sites e sistemas sob medida e transformo processos manuais em automações que rodam sozinhas, ligando modelos de linguagem às ferramentas que a empresa já usa.',
-    viewWork:'Ver os projetos', startConversation:'Vamos conversar', scrollHint:'role para ver',
-    services:['Desenvolvimento web','Automação de conteúdo','APIs & integrações com IA','Pipelines de dados'],
-    workEyebrow:'Projetos', workTitle:'Sistemas feitos para resolver problemas reais.',
-    workIntro:'Quatro projetos que transformam processos lentos e dispersos em ferramentas que as pessoas conseguem usar.',
-    problem:'O problema', solution:'A abordagem', how:'Como funciona', result:'O que possibilita', flow:'Etapas',
-    toolkitEyebrow:'Ferramentas', toolkitTitle:'A ferramenta certa para cada tarefa.',
-    toolkitBody:'Uma combinação prática de front-end, backend, modelos e integrações, escolhida pelo problema, não pela tendência.',
-    aboutEyebrow:'Sobre mim', aboutTitle:'Do site ao sistema por trás dele.',
-    aboutP1:'Sou Arthur, desenvolvedor web que também constrói automações com IA. Atuo no todo: o site e o sistema sob medida, mais os bastidores que fazem o processo rodar sozinho, sempre voltado ao resultado do negócio.',
-    aboutP2:'Minha base é desenvolvimento web e crescimento, SEO, retenção e toda a jornada do usuário. Hoje junto isso a LLMs em produção: do front-end e das integrações ao backend que sustenta tudo.',
+    role:'Desenvolvedor Full-Stack',
+    heroBody:'Construo sistemas web, APIs e automações que rodam em produção, do banco de dados ao deploy. Hoje mantenho sozinho todo o software interno da Crossover.',
+    viewWork:'Ver os projetos', startConversation:'Entrar em contato', scrollHint:'role para ver',
+    workEyebrow:'Projetos', workTitle:'Sistemas em produção, não só demos.',
+    workIntro:'Dois sistemas que uso todo dia na empresa e dois projetos próprios. O código da empresa é privado.',
+    problem:'O problema', solution:'A solução', how:'Como funciona', result:'Resultado', flow:'Fluxo', link:'Ver no GitHub', privateNote:'Código da empresa (privado)',
+    toolkitEyebrow:'Stack', toolkitTitle:'O que uso no dia a dia.',
+    toolkitBody:'Tecnologias que estão em produção nos sistemas acima.',
+    aboutEyebrow:'Sobre mim', aboutTitle:'Do banco de dados ao deploy.',
+    aboutP1:'Sou Arthur, desenvolvedor full-stack em Porto Alegre. Na Crossover, empresa do grupo Tihee, criei do zero e mantenho sozinho todo o software interno: uma plataforma em React, TypeScript e Supabase com cron jobs na Vercel, e APIs em Python que integram e-mail, anúncios, WordPress e LLMs.',
+    aboutP2:'Também desenvolvo sistemas sob medida como PJ e curso Análise e Desenvolvimento de Sistemas na Estácio, com conclusão em abril de 2027.',
     photoSlot:'foto · trocar em assets/arthur.jpg',
-    profileFocus:'Foco', profileFocusValue:'Web + fluxos com LLMs',
-    profileBase:'Localização', profileBaseValue:'Porto Alegre, Brasil · remoto',
-    profileAvailability:'Disponibilidade', available:'Aberto a projetos',
-    contactEyebrow:'Vamos conversar', contactTitle:'Tem um processo que deveria funcionar sozinho?',
-    contactBody:'Um site, um sistema ou uma automação, me conta o que está tomando seu tempo e a gente descobre onde isso ajuda.',
-    emailMe:'Enviar e-mail', footerNote:'Desenvolvedor independente · Porto Alegre, Brasil · Projetos remotos', backToTop:'Voltar ao topo ↑',
-    title:'Arthur Paz, Desenvolvedor web & automação com IA',
+    profileFocus:'Foco', profileFocusValue:'Full-stack, APIs e automação',
+    profileBase:'Localização', profileBaseValue:'Porto Alegre, RS · remoto ou híbrido',
+    profileAvailability:'Disponibilidade', available:'Disponível para vagas',
+    contactEyebrow:'Contato', contactTitle:'Procurando um dev full-stack?',
+    contactBody:'Estou disponível para vagas de desenvolvedor full-stack, backend ou automação, remotas ou híbridas em Porto Alegre.',
+    emailMe:'Enviar e-mail', footerNote:'Desenvolvedor Full-Stack · Porto Alegre, RS', backToTop:'Voltar ao topo ↑',
+    title:'Arthur Paz, Desenvolvedor Full-Stack',
     tools:[
-      ['Web & front-end','TypeScript · React · JavaScript · HTML / CSS · Vercel · Git'],
-      ['Backend','Node.js · Python · Flask · PHP · APIs REST · Java'],
-      ['IA e modelos de linguagem','Claude API · OpenAI GPT · Groq · Engenharia de prompts · Stable Diffusion · LoRA'],
-      ['Automação','n8n · Desenho de pipelines · Web scraping · Integração de APIs · Agendamento'],
+      ['Backend','Python (Flask) · Node.js · PHP · REST APIs · GraphQL · Webhooks'],
+      ['Frontend','TypeScript · React · JavaScript · HTML5 · CSS3 · Tailwind CSS'],
+      ['Banco de dados','SQL · PostgreSQL (Supabase) · MySQL'],
+      ['Infra e deploy','Vercel (serverless e cron jobs) · Cloudflare · Docker · Git e GitHub'],
+      ['Automação e IA','n8n · Google Apps Script · APIs de LLMs (Claude, Groq)'],
+      ['Qualidade e CMS','Vitest · Pull requests · WordPress (REST API e WPGraphQL)'],
     ],
     projects:[
-      {title:'Pipeline automatizado de conteúdo',type:'Automação de vídeo com IA de ponta a ponta · Node.js',problem:'Produzir e publicar um vídeo pode envolver pesquisa, roteiro, voz, edição, thumbnail e distribuição, cada etapa feita separadamente.',solution:'Um pipeline leva um tema pelas etapas de produção e prepara vídeos para publicação em diferentes plataformas.',how:'Treze etapas conectadas cobrem pesquisa e roteiro, voz sintetizada, montagem de mídia, criação de thumbnail, publicação e análise.',result:'Um caminho repetível do tema ao vídeo final, com publicação e acompanhamento de desempenho no mesmo fluxo.',flow:['Pesquisa','Roteiro','Voz','Montagem','Publicação'],tags:['Node.js','Claude','GPT','TTS','YouTube API','TikTok API','Sharp']},
-      {title:'API de pesquisa e geração de conteúdo',type:'Automação de IA serverless · Python',problem:'Pesquisar e redigir conteúdo pode consumir horas, deixando informações úteis espalhadas por anotações e documentos.',solution:'Uma API serverless coleta fontes, processa o conteúdo com IA e organiza os resultados no Google Sheets.',how:'Um endpoint Flask coleta e limpa o conteúdo, usa Groq e Claude e sincroniza os dados estruturados com uma planilha.',result:'Pesquisas e rascunhos sob demanda, entregues no espaço de trabalho que a equipe já usa.',flow:['Coletar','Limpar','Processar','Estruturar','Sincronizar'],tags:['Python','Flask','BeautifulSoup','Groq','Claude','Google Sheets','Vercel']},
-      {title:'Geração consistente de personagens com IA',type:'Pipeline de geração de imagens · ComfyUI + LoRA',problem:'A aparência de um personagem pode variar entre imagens geradas, dificultando manter uma identidade visual consistente.',solution:'Um fluxo de geração personalizado usa um modelo LoRA treinado para manter o personagem reconhecível em diferentes cenas e poses.',how:'Uma base de imagens curada e o treinamento de um LoRA próprio em Stable Diffusion XL alimentam um fluxo reutilizável no ComfyUI, incluindo configuração AMD / ZLUDA.',result:'Um processo documentado e reutilizável para criar imagens do mesmo personagem em diferentes cenas.',flow:['Imagens','Treinar LoRA','Compor','Gerar','Revisar'],tags:['ComfyUI','Stable Diffusion XL','LoRA','Python','AMD / ZLUDA']},
-      {title:'Monitoramento de mercado e alertas em tempo real',type:'Pipeline de dados e dashboard · Python',problem:'Acompanhar dados de mercado manualmente dificulta observar sinais de forma consistente ao longo do tempo.',solution:'Um sistema coleta dados de exchanges, calcula indicadores técnicos, apresenta um dashboard e envia alertas pelo Telegram.',how:'Um serviço Python usa ccxt e pandas, com Streamlit e Plotly para visualização e um bot do Telegram para os alertas.',result:'Monitoramento contínuo com dashboard e alertas que destacam mudanças relevantes.',flow:['Dados da exchange','Indicadores','Dashboard','Sinal','Telegram'],tags:['Python','ccxt','pandas','Streamlit','Plotly','Telegram Bot API']},
+      {key:'platform',title:'Crossover Ops Platform',type:'Plataforma interna em produção · TypeScript',problem:'A operação usava seis ferramentas separadas, e problemas de entrega nas campanhas de e-mail só eram percebidos horas depois.',solution:'Uma plataforma única com login e permissões por usuário, onde cron jobs fazem o trabalho do dia a dia e a equipe só olha as exceções.',how:'React 19 e TypeScript no frontend, Supabase (PostgreSQL, Auth e RLS) no banco e 21 endpoints serverless na Vercel. As regras de negócio têm unit tests e os jobs rodam a cada 1 e 5 minutos.',result:'Campanhas, warm-up de domínios, monitoramento de entrega e ROI automatizados em três países. Cerca de 28 mil linhas e 249 commits.',flow:['Dashboard','API serverless','Regras testadas','Supabase','Cron jobs'],tags:['TypeScript','React','Supabase','PostgreSQL','Vercel','Vitest','REST APIs']},
+      {key:'wordpress',title:'Publicação automatizada em WordPress',type:'API em produção · Python',problem:'Cada artigo exigia pesquisar a fonte, escrever, montar o HTML, achar imagem e publicar à mão em vários sites.',solution:'Uma API que faz o scraping da fonte, gera o texto com LLMs e publica no site e no idioma certos, controlada por uma planilha do Google.',how:'Flask serverless na Vercel, fallback entre Groq e Claude, imagens do Pexels e publicação via WordPress REST API ou WPGraphQL nos sites headless.',result:'Publicação em vários sites do Brasil, da Argentina e do México sem trabalho manual por artigo.',flow:['Planilha','Scraping','LLM','Imagem','WordPress'],tags:['Python','Flask','WordPress','WPGraphQL','Google Sheets','Vercel']},
+      {key:'prospector',title:'Prospector Maps',type:'Web app · Node.js',problem:'Achar empresas sem site e não perder o momento certo de fazer o follow-up.',solution:'Busca empresas no Google Maps, dá um score para cada uma e guia a conversa no WhatsApp por um funil configurável.',how:'Node.js sem dependências, Google Places API (New) com contador de quota e frontend em JavaScript puro. Roda em modo demo sem chave.',result:'Uma fila diária de prospecção priorizada, dentro do free tier da API.',flow:['Busca','Score','Fila do dia','Mensagem','Follow-up'],tags:['Node.js','Google Places API','JavaScript','HTML','CSS']},
+      {key:'market',title:'Monitor de mercado com validação estatística',type:'Pipeline de dados · Python',problem:'Estratégias que parecem ótimas no backtest costumam falhar com dados novos.',solution:'Um laboratório que busca padrões, valida em dados que o modelo nunca viu e só então gera alertas.',how:'ccxt e pandas para os dados, validação out-of-sample, backtest das regras reais de saída, interface Broker com paper trading e dashboard em Streamlit.',result:'Monitoramento 24/7 com alertas no Telegram só para os padrões que passaram na validação.',flow:['Dados','Indicadores','Validação','Sinal','Telegram'],tags:['Python','pandas','ccxt','Streamlit','Plotly','Telegram Bot API']},
     ],
   },
 
   es: {
     navWork:'Proyectos', navAbout:'Sobre mí', navContact:'Contacto',
-    role:'Desarrollador web & automatización con IA',
-    heroBody:'Desarrollo sitios y sistemas a medida y convierto procesos manuales en automatizaciones que funcionan solas, conectando modelos de lenguaje con las herramientas que la empresa ya usa.',
-    viewWork:'Ver proyectos', startConversation:'Hablemos', scrollHint:'desliza',
-    services:['Desarrollo web','Automatización de contenido','APIs e integraciones con IA','Pipelines de datos'],
-    workEyebrow:'Proyectos', workTitle:'Sistemas diseñados para resolver problemas reales.',
-    workIntro:'Cuatro proyectos que convierten procesos lentos y dispersos en herramientas que las personas pueden usar.',
-    problem:'El problema', solution:'El enfoque', how:'Cómo funciona', result:'Qué permite', flow:'Etapas',
-    toolkitEyebrow:'Herramientas', toolkitTitle:'La herramienta adecuada para cada tarea.',
-    toolkitBody:'Una combinación práctica de front-end, backend, modelos e integraciones, elegida según el problema y no la tendencia.',
-    aboutEyebrow:'Sobre mí', aboutTitle:'Del sitio al sistema que lo sostiene.',
-    aboutP1:'Soy Arthur, desarrollador web que también construye automatización con IA. Trabajo en todo: el sitio y el sistema a medida, más lo que pasa detrás para que un proceso funcione solo, siempre orientado a un resultado de negocio.',
-    aboutP2:'Mi base es el desarrollo web y el crecimiento, SEO, retención y todo el recorrido del usuario. Hoy lo combino con LLMs en producción: desde el front-end y las integraciones hasta el backend que lo sostiene.',
+    role:'Desarrollador Full-Stack',
+    heroBody:'Construyo sistemas web, APIs y automatizaciones que funcionan en producción, desde la base de datos hasta el deploy. Hoy mantengo solo todo el software interno de Crossover.',
+    viewWork:'Ver proyectos', startConversation:'Contacto', scrollHint:'desliza',
+    workEyebrow:'Proyectos', workTitle:'Sistemas en producción, no solo demos.',
+    workIntro:'Dos sistemas que uso todos los días en la empresa y dos proyectos propios. El código de la empresa es privado.',
+    problem:'El problema', solution:'La solución', how:'Cómo funciona', result:'Resultado', flow:'Flujo', link:'Ver en GitHub', privateNote:'Código de la empresa (privado)',
+    toolkitEyebrow:'Stack', toolkitTitle:'Lo que uso en el día a día.',
+    toolkitBody:'Tecnologías que están en producción en los sistemas de arriba.',
+    aboutEyebrow:'Sobre mí', aboutTitle:'De la base de datos al deploy.',
+    aboutP1:'Soy Arthur, desarrollador full-stack en Porto Alegre. En Crossover, empresa del grupo Tihee, creé desde cero y mantengo solo todo el software interno: una plataforma en React, TypeScript y Supabase con cron jobs en Vercel, y APIs en Python que integran e-mail, anuncios, WordPress y LLMs.',
+    aboutP2:'También desarrollo sistemas a medida como freelancer y estudio Análisis y Desarrollo de Sistemas en Estácio, con egreso en abril de 2027.',
     photoSlot:'foto · cambiar en assets/arthur.jpg',
-    profileFocus:'Enfoque', profileFocusValue:'Web + flujos con LLMs',
-    profileBase:'Ubicación', profileBaseValue:'Porto Alegre, Brasil · remoto',
-    profileAvailability:'Disponibilidad', available:'Disponible para proyectos',
-    contactEyebrow:'Hablemos', contactTitle:'¿Hay un proceso que debería funcionar solo?',
-    contactBody:'Un sitio, un sistema o una automatización, cuéntame qué te quita tiempo y vemos dónde ayuda.',
-    emailMe:'Escríbeme', footerNote:'Desarrollador independiente · Porto Alegre, Brasil · Proyectos remotos', backToTop:'Volver arriba ↑',
-    title:'Arthur Paz, Desarrollador web & automatización con IA',
+    profileFocus:'Enfoque', profileFocusValue:'Full-stack, APIs y automatización',
+    profileBase:'Ubicación', profileBaseValue:'Porto Alegre, Brasil · remoto o híbrido',
+    profileAvailability:'Disponibilidad', available:'Disponible para empleo',
+    contactEyebrow:'Contacto', contactTitle:'¿Buscas un dev full-stack?',
+    contactBody:'Estoy disponible para puestos de desarrollador full-stack, backend o automatización, remotos o híbridos en Porto Alegre.',
+    emailMe:'Escríbeme', footerNote:'Desarrollador Full-Stack · Porto Alegre, Brasil', backToTop:'Volver arriba ↑',
+    title:'Arthur Paz, Desarrollador Full-Stack',
     tools:[
-      ['Web & front-end','TypeScript · React · JavaScript · HTML / CSS · Vercel · Git'],
-      ['Backend','Node.js · Python · Flask · PHP · API REST · Java'],
-      ['IA y modelos de lenguaje','Claude API · OpenAI GPT · Groq · Ingeniería de prompts · Stable Diffusion · LoRA'],
-      ['Automatización','n8n · Diseño de pipelines · Web scraping · Integración de API · Programación'],
+      ['Backend','Python (Flask) · Node.js · PHP · REST APIs · GraphQL · Webhooks'],
+      ['Frontend','TypeScript · React · JavaScript · HTML5 · CSS3 · Tailwind CSS'],
+      ['Base de datos','SQL · PostgreSQL (Supabase) · MySQL'],
+      ['Infra y deploy','Vercel (serverless y cron jobs) · Cloudflare · Docker · Git y GitHub'],
+      ['Automatización e IA','n8n · Google Apps Script · APIs de LLMs (Claude, Groq)'],
+      ['Calidad y CMS','Vitest · Pull requests · WordPress (REST API y WPGraphQL)'],
     ],
     projects:[
-      {title:'Pipeline automatizado de contenido',type:'Automatización integral de video con IA · Node.js',problem:'Producir y publicar un video puede incluir investigación, guion, voz, edición, miniaturas y distribución, cada paso por separado.',solution:'Un pipeline lleva un tema por las etapas de producción y prepara videos para publicarlos en distintas plataformas.',how:'Trece etapas conectadas cubren investigación y guion, voz sintética, montaje de medios, creación de miniaturas, publicación y analítica.',result:'Un proceso repetible desde el tema hasta el video final, con publicación y seguimiento del rendimiento en el mismo flujo.',flow:['Investigar','Guion','Voz','Montaje','Publicar'],tags:['Node.js','Claude','GPT','TTS','YouTube API','TikTok API','Sharp']},
-      {title:'API de investigación y generación de contenido',type:'Automatización de IA serverless · Python',problem:'La investigación y la redacción pueden llevar horas y dejar información útil dispersa entre notas y documentos.',solution:'Una API serverless recopila fuentes, procesa el contenido con IA y organiza los resultados en Google Sheets.',how:'Un endpoint Flask recopila y limpia contenido, utiliza Groq y Claude y sincroniza los datos estructurados con una hoja de cálculo.',result:'Investigación y borradores bajo demanda, entregados en el espacio de trabajo que el equipo ya utiliza.',flow:['Recopilar','Limpiar','Procesar','Estructurar','Sincronizar'],tags:['Python','Flask','BeautifulSoup','Groq','Claude','Google Sheets','Vercel']},
-      {title:'Generación consistente de personajes con IA',type:'Pipeline de generación de imágenes · ComfyUI + LoRA',problem:'La apariencia de un personaje puede cambiar entre imágenes generadas y dificultar la consistencia visual.',solution:'Un flujo de imagen personalizado usa un modelo LoRA entrenado para mantener reconocible al personaje en distintas escenas y poses.',how:'Un conjunto de imágenes curado y el entrenamiento de un LoRA propio con Stable Diffusion XL alimentan un flujo reutilizable en ComfyUI, incluida una configuración AMD / ZLUDA.',result:'Un proceso documentado y reutilizable para generar imágenes del mismo personaje en diferentes escenas.',flow:['Imágenes','Entrenar LoRA','Componer','Generar','Revisar'],tags:['ComfyUI','Stable Diffusion XL','LoRA','Python','AMD / ZLUDA']},
-      {title:'Monitoreo de mercado y alertas en tiempo real',type:'Pipeline de datos y dashboard · Python',problem:'Seguir los datos del mercado manualmente dificulta observar señales de forma constante a lo largo del tiempo.',solution:'Un sistema recopila datos de exchanges, calcula indicadores técnicos, muestra un dashboard y envía alertas por Telegram.',how:'Un servicio Python usa ccxt y pandas, con Streamlit y Plotly para visualizar y un bot de Telegram para las alertas.',result:'Monitoreo continuo con dashboard y alertas que destacan los cambios relevantes.',flow:['Datos del exchange','Indicadores','Dashboard','Señal','Telegram'],tags:['Python','ccxt','pandas','Streamlit','Plotly','Telegram Bot API']},
+      {key:'platform',title:'Crossover Ops Platform',type:'Plataforma interna en producción · TypeScript',problem:'La operación usaba seis herramientas separadas y los problemas de entrega en las campañas de e-mail se detectaban horas después.',solution:'Una plataforma única con login y permisos por usuario, donde los cron jobs hacen el trabajo diario y el equipo solo revisa las excepciones.',how:'React 19 y TypeScript en el frontend, Supabase (PostgreSQL, Auth y RLS) como base de datos y 21 endpoints serverless en Vercel. Las reglas de negocio tienen unit tests y los jobs corren cada 1 y 5 minutos.',result:'Campañas, warm-up de dominios, monitoreo de entrega y ROI automatizados en tres países. Unas 28 mil líneas y 249 commits.',flow:['Dashboard','API serverless','Reglas testeadas','Supabase','Cron jobs'],tags:['TypeScript','React','Supabase','PostgreSQL','Vercel','Vitest','REST APIs']},
+      {key:'wordpress',title:'Publicación automatizada en WordPress',type:'API en producción · Python',problem:'Cada artículo exigía investigar la fuente, escribir, armar el HTML, buscar imagen y publicar a mano en varios sitios.',solution:'Una API que hace scraping de la fuente, genera el texto con LLMs y publica en el sitio y el idioma correctos, controlada por una hoja de Google.',how:'Flask serverless en Vercel, fallback entre Groq y Claude, imágenes de Pexels y publicación vía WordPress REST API o WPGraphQL en los sitios headless.',result:'Publicación en varios sitios de Brasil, Argentina y México sin trabajo manual por artículo.',flow:['Hoja de cálculo','Scraping','LLM','Imagen','WordPress'],tags:['Python','Flask','WordPress','WPGraphQL','Google Sheets','Vercel']},
+      {key:'prospector',title:'Prospector Maps',type:'Web app · Node.js',problem:'Encontrar empresas sin sitio web y no perder el momento justo para el seguimiento.',solution:'Busca empresas en Google Maps, les da un score y guía la conversación por WhatsApp con un embudo configurable.',how:'Node.js sin dependencias, Google Places API (New) con contador de cuota y frontend en JavaScript puro. Funciona en modo demo sin clave.',result:'Una fila diaria de prospección priorizada, dentro del free tier de la API.',flow:['Búsqueda','Score','Fila del día','Mensaje','Seguimiento'],tags:['Node.js','Google Places API','JavaScript','HTML','CSS']},
+      {key:'market',title:'Monitor de mercado con validación estadística',type:'Pipeline de datos · Python',problem:'Las estrategias que parecen muy buenas en el backtest suelen fallar con datos nuevos.',solution:'Un laboratorio que busca patrones, los valida con datos que el modelo nunca vio y solo entonces genera alertas.',how:'ccxt y pandas para los datos, validación out-of-sample, backtest de las reglas reales de salida, interfaz Broker con paper trading y dashboard en Streamlit.',result:'Monitoreo 24/7 con alertas en Telegram solo para los patrones que pasaron la validación.',flow:['Datos','Indicadores','Validación','Señal','Telegram'],tags:['Python','pandas','ccxt','Streamlit','Plotly','Telegram Bot API']},
     ],
   },
 };
@@ -119,20 +100,19 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 const projectHost  = $('#projects');
 const toolkitHost  = $('#toolkit');
-const servicesHost = $('#hero-services');
 
-const projImages = [
-  ['assets/project-1a.jpg','assets/project-1b.jpg'],
-  ['assets/project-2.jpg'],
-  ['assets/project-3.jpg'],
-  ['assets/project-4.jpg'],
-];
+// Imagem de cada projeto (sem imagem, o card mostra o diagrama do fluxo)
+const projImages = {
+  prospector: {src:'assets/project-prospector.jpg', alt:'Tela do Prospector Maps em modo demo, com a fila de empresas e o score de cada uma'},
+  market:     {src:'assets/project-4.jpg', alt:'Dashboard do monitor de mercado com gráfico de candles, indicadores e sinais'},
+};
 function renderProjects(t){
   projectHost.innerHTML = t.projects.map((p, i) => {
-    const imgs = projImages[i] || [];
-    const media = imgs.length > 1
-      ? `<div class="case-media multi"><span class="case-no">0${i+1}</span>${imgs.map(s => `<img class="shot" src="${s}" alt="" loading="lazy">`).join('')}</div>`
-      : `<div class="case-media"><span class="case-no">0${i+1}</span><img class="shot cover" src="${imgs[0]||''}" alt="" loading="lazy"></div>`;
+    const img = projImages[p.key];
+    const media = img
+      ? `<div class="case-media"><span class="case-no">0${i+1}</span><img class="shot cover" src="${img.src}" alt="${img.alt}" loading="lazy"></div>`
+      : `<div class="case-media diagram" role="img" aria-label="${p.title}: ${p.flow.join(', ')}"><span class="case-no">0${i+1}</span><ol>${p.flow.map(s => `<li>${s}</li>`).join('')}</ol><p>${t.privateNote}</p></div>`;
+    const link = publicRepos[p.key] ? `<a class="case-link" href="https://github.com/${REPOS[p.key]}" target="_blank" rel="noopener noreferrer">${t.link} ↗</a>` : '';
     return `
     <article class="case reveal" data-reveal>
       ${media}
@@ -147,6 +127,7 @@ function renderProjects(t){
         </div>
         <div class="case-flow"><span class="flow-label">${t.flow}</span>${p.flow.map(s => `<span class="flow-step">${s}</span>`).join('<span class="flow-arrow">→</span>')}</div>
         <div class="case-tags">${p.tags.map(tag => `<span>${tag}</span>`).join('')}</div>
+        ${link}
       </div>
     </article>`;
   }).join('');
@@ -155,10 +136,6 @@ function renderToolkit(t){
   toolkitHost.innerHTML = t.tools.map(g => `
     <section class="tool-group reveal" data-reveal><h3>${g[0]}</h3><p>${g[1]}</p></section>`).join('');
 }
-function renderServices(t){
-  if (!servicesHost) return;
-  servicesHost.innerHTML = t.services.map(s => `<li>${s}</li>`).join('');
-}
 
 /* ---------------------------- locale ------------------------------- */
 const getLocale = () => {
@@ -166,10 +143,9 @@ const getLocale = () => {
   if (copy[q]) return q;
   const saved = localStorage.getItem('ap-locale');
   if (copy[saved]) return saved;
-  const nav = (navigator.language || 'en');
-  if (nav.startsWith('pt')) return 'pt-BR';
+  const nav = (navigator.language || 'pt');
   if (nav.startsWith('es')) return 'es';
-  return 'en';
+  return 'pt-BR';
 };
 let locale = getLocale();
 
@@ -182,12 +158,12 @@ function setLocale(next, updateUrl = true){
   $$('[data-locale]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.locale === locale)));
   document.title = t.title;
   const meta = $('meta[name="description"]'); if (meta) meta.content = t.heroBody;
-  renderServices(t); renderProjects(t); renderToolkit(t);
+  renderProjects(t); renderToolkit(t);
   loadPhotos(); observeReveals();
   localStorage.setItem('ap-locale', locale);
   if (updateUrl){
     const url = new URL(location.href);
-    locale === 'en' ? url.searchParams.delete('lang') : url.searchParams.set('lang', locale);
+    locale === 'pt-BR' ? url.searchParams.delete('lang') : url.searchParams.set('lang', locale);
     history.replaceState({}, '', url);
   }
 }
@@ -237,5 +213,6 @@ $$('[data-locale]').forEach(b => b.addEventListener('click', () => setLocale(b.d
 addEventListener('scroll', onScroll, { passive: true });
 
 setLocale(locale, false);
+checkRepos();
 playEntrance();
 onScroll();

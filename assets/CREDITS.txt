@@ -1,8 +1,6 @@
 Imagens do portfólio
 
 hero.jpg       logo "Arthur Paz" (mockup 3D) — fornecida pelo Arthur
-project-1a/b   dashboard do canal Brazil Noir (pipeline de conteúdo) — próprias
-project-2.jpg  código de automação de imagem — fornecida
-project-3.jpg  retrato (modelo gerada por IA) — fornecida
+project-prospector.jpg  tela do Prospector Maps em modo demo (dados inventados) - própria
 project-4.jpg  dashboard Radar de Mercado (monitor de cripto/bolsa) - próprio
 arthur.jpg     foto do Arthur
